@@ -1,0 +1,36 @@
+Regra 1 — Grupo compartilhado
+O Grupo será utilizado tanto no Estoque quanto na Fabricação. Não haverá classificações independentes para cada módulo.
+Regra 2 — Item primário e Modelo
+- No Estoque, o segundo nível será chamado de Item primário.
+- Na Fabricação, será chamado de Modelo.
+- Ambos ocupam o mesmo nível conceitual.
+Regra 3 — Variável e Produto
+- No Estoque, o terceiro nível será chamado de Variável.
+- Na Fabricação, será chamado de Produto.
+- Ambos ocupam o mesmo nível conceitual.
+Regra 4 — Itens de fabricação
+Todo item físico produzido pela fabricação deverá possuir um ID único e obrigatório.
+Regra 5 — Itens do inventário comum
+Itens comuns do estoque poderão ter identificação individual, mas o ID será opcional.
+Regra 6 — Unicidade dos IDs
+Quando uma unidade possuir ID, esse identificador não poderá ser duplicado.
+Regra 7 — Cadastro não é unidade física
+Precisamos distinguir três coisas:
+- Cadastro: define o tipo de material ou produto.
+- Unidade física: representa algo que existe efetivamente.
+- ID: identifica individualmente uma unidade física, quando aplicável.
+Regra 8 — Controle por quantidade ou identificação
+O estoque deverá permitir:
+- Controle agregado por quantidade.
+- Controle individual por ID.
+- Combinação dos dois, conforme a necessidade do material.
+Regra 9 — Produto é uma definição de fabricação
+O Produto representa uma configuração fabricável, não uma unidade física específica.
+Regra 10 — Fabricação gera unidades físicas
+O processo de fabricação utiliza componentes do estoque e gera unidades físicas do produto, cada uma com seu próprio ID.
+Regra 11 - Transferência e vínculo de identificadores
+- Um ID pode ser desvinculado de um item e posteriormente associado a outro.
+- Um ID não pode estar associado simultaneamente a dois ou mais itens.
+- Toda transferência deve registrar o vínculo anterior e o novo vínculo.
+- O histórico de utilização do ID deve ser preservado.
+- Um ID desvinculado não deve ser automaticamente considerado disponível sem que sua situação seja registrada. 
