@@ -46,15 +46,15 @@ Sugestões:
 • Desmontar não apaga a unidade, apenas muda o status.
 Decisões em aberto
 As três primeiras definem a estrutura do banco.
-[ ] Uma unidade fabricada pode ficar sem ID depois da desvinculação (R4 x R11)?
-[ ] A unidade terá uma chave interna separada do ID?
-[ ] O ID de um componente consumido continua vinculado, como “instalado em X”, ou é liberado?
-[ ] O ID é único no sistema todo ou só dentro do grupo ou produto?
-[ ] Onde se define a composição de cada produto? Ela é fixa ou livre?
-[ ] Um item montado pode virar componente de outro?
-[ ] Componentes podem ser trocados depois da fabricação?
-[ ] Alguma peça precisa de lote ou número de série próprio?
-[ ] A montagem é instantânea ou tem etapas com reserva de peças?
-[ ] Quais status uma unidade e um ID podem ter?
-[ ] “Alterar itens” inclui trocar peças, mudar dados ou ambos?
-[ ] Os estoques são só lugares físicos, ou pessoas e clientes também guardam itens?
+[ ] Uma unidade fabricada pode ficar sem ID depois da desvinculação (R4 x R11)? (não, ao montar uma estação, ela já recebe um ID)
+[ ] A unidade terá uma chave interna separada do ID? (o ID sera a chave interna)
+[ ] O ID de um componente consumido continua vinculado, como “instalado em X”, ou é liberado? (se o ID é trocado, podemos usar o ID em outro equipamento mas nao é obrigatorio)
+[ ] O ID é único no sistema todo ou só dentro do grupo ou produto? (dentro de todo o sistema)
+[ ] Onde se define a composição de cada produto? Ela é fixa ou livre? (depende do tipo, existem muitas variaveis, de sensor e comunicação)
+[ ] Um item montado pode virar componente de outro? (pode mas como geralmente os itens não tem identificação, não faz diferença)
+[ ] Componentes podem ser trocados depois da fabricação? (sim, inclusive é bem comum)
+[ ] Alguma peça precisa de lote ou número de série próprio? (por enquanto não, mas futuramente sim)
+[ ] A montagem é instantânea ou tem etapas com reserva de peças? (existe toda uma etapa de produção onde precisamos verificar se todas as peças estão em estoque, se não, é solicitada a compra de itens faltantes e ai sim realizada a montagem)
+[ ] Quais status uma unidade e um ID podem ter? (Danificada, Em campo, Em estoque)
+[ ] “Alterar itens” inclui trocar peças, mudar dados ou ambos? (Ambos)
+[ ] Os estoques são só lugares físicos, ou pessoas e clientes também guardam itens? (Pessoas, no nosso caso representantes, podem ter itens vinculados a eles. Atualmente temos 3 estoques fisicos, um em Santa Maria-RS, outro em Formososa-GO, e outro em Portugal, fora isso todas as outras estações estão vinculadas a uma pessoa) 
