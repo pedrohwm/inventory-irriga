@@ -1,5 +1,5 @@
 Regras de negócio do sistema de inventário
-24 de dez. de 2026 · @Felipe
+24 de dez. de 2026 
 Estrutura e cadastro
 Estoque e Fabricação compartilham a mesma classificação. O sistema controla múltiplos estoques, com peças para montagem e itens montados.
 Nível	Nome no Estoque	Nome na Fabricação
