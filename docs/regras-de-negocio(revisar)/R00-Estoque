@@ -1,36 +1,60 @@
-Regra 1 — Grupo compartilhado
-O Grupo será utilizado tanto no Estoque quanto na Fabricação. Não haverá classificações independentes para cada módulo.
-Regra 2 — Item primário e Modelo
-- No Estoque, o segundo nível será chamado de Item primário.
-- Na Fabricação, será chamado de Modelo.
-- Ambos ocupam o mesmo nível conceitual.
-Regra 3 — Variável e Produto
-- No Estoque, o terceiro nível será chamado de Variável.
-- Na Fabricação, será chamado de Produto.
-- Ambos ocupam o mesmo nível conceitual.
-Regra 4 — Itens de fabricação
-Todo item físico produzido pela fabricação deverá possuir um ID único e obrigatório.
-Regra 5 — Itens do inventário comum
-Itens comuns do estoque poderão ter identificação individual, mas o ID será opcional.
-Regra 6 — Unicidade dos IDs
-Quando uma unidade possuir ID, esse identificador não poderá ser duplicado.
-Regra 7 — Cadastro não é unidade física
-Precisamos distinguir três coisas:
-- Cadastro: define o tipo de material ou produto.
-- Unidade física: representa algo que existe efetivamente.
-- ID: identifica individualmente uma unidade física, quando aplicável.
-Regra 8 — Controle por quantidade ou identificação
-O estoque deverá permitir:
-- Controle agregado por quantidade.
-- Controle individual por ID.
-- Combinação dos dois, conforme a necessidade do material.
-Regra 9 — Produto é uma definição de fabricação
-O Produto representa uma configuração fabricável, não uma unidade física específica.
-Regra 10 — Fabricação gera unidades físicas
-O processo de fabricação utiliza componentes do estoque e gera unidades físicas do produto, cada uma com seu próprio ID.
-Regra 11 - Transferência e vínculo de identificadores
-- Um ID pode ser desvinculado de um item e posteriormente associado a outro.
-- Um ID não pode estar associado simultaneamente a dois ou mais itens.
-- Toda transferência deve registrar o vínculo anterior e o novo vínculo.
-- O histórico de utilização do ID deve ser preservado.
-- Um ID desvinculado não deve ser automaticamente considerado disponível sem que sua situação seja registrada. 
+Regras de negócio do sistema de inventário
+24 de dez. de 2026 · @Felipe
+Estrutura e cadastro
+Estoque e Fabricação compartilham a mesma classificação. O sistema controla múltiplos estoques, com peças para montagem e itens montados.
+Nível	Nome no Estoque	Nome na Fabricação
+1	Grupo	Grupo
+2	Item primário	Modelo
+3	Variável	Produto
+• R1. Grupo compartilhado: não há classificações independentes por módulo.
+• R2. Item primário e Modelo: ocupam o mesmo nível conceitual.
+• R3. Variável e Produto: ocupam o mesmo nível conceitual.
+• R7. Cadastro não é unidade física: o cadastro define o tipo de material ou produto. A unidade física existe de fato. O ID identifica uma unidade, quando aplicável.
+• R9. Produto é uma definição: representa uma configuração fabricável, não uma unidade específica.
+Sugestão: usar um único cadastro para os níveis equivalentes, mudando só o nome na tela. Isso evita duplicidade quando um produto fabricado vai para o estoque ou vira componente.
+Unidades, identificadores e saldo
+• R4. Itens de fabricação: toda unidade física fabricada tem ID único e obrigatório.
+• R5. Inventário comum: o ID é opcional.
+• R6. Unicidade: um ID não pode ser duplicado.
+• R8. Formas de controle: por quantidade, por ID ou combinado, conforme o material.
+• R11. Vínculo de identificadores:
+    ◦ Um ID pode ser desvinculado de um item e associado depois a outro.
+    ◦ Um ID não pode estar em dois ou mais itens ao mesmo tempo.
+    ◦ Toda transferência registra o vínculo anterior e o novo.
+    ◦ O histórico de uso do ID é preservado.
+    ◦ Um ID desvinculado só fica disponível depois de ter a situação registrada.
+Sugestões:
+• Dar a cada unidade uma chave interna que nunca muda. O ID funciona como etiqueta, com início e fim de cada vínculo.
+• Ler a R6 como: um ID só pode ter um vínculo ativo por vez.
+• No controle combinado, calcular saldo = unidades identificadas + quantidade sem ID, para não contar em dobro.
+• Em unidades fabricadas, permitir a substituição do ID numa única operação ou usar o status “aguardando ID”, que bloqueia movimentações.
+Fabricação
+• R10. Geração de unidades: a fabricação consome componentes do estoque e gera unidades físicas do produto, cada uma com ID próprio.
+Sugestões:
+• A montagem é tudo ou nada: consumo dos componentes e criação da unidade na mesma transação.
+• Cada unidade registra os componentes, quantidades e IDs usados.
+• Se a composição do produto mudar, as unidades antigas mantêm a original.
+• Na troca de um componente, a peça antiga recebe um destino: estoque ou descarte.
+Movimentações e histórico
+O sistema precisa guardar o histórico e permitir alterar os itens montados.
+Sugestões:
+• Toda mudança registra quem, quando, o quê, origem, destino e motivo, inclusive sem ID.
+• O histórico não é editado nem apagado. Um erro se corrige com um lançamento de ajuste.
+• A transferência entre estoques sai de um e entra no outro na mesma transação.
+• O saldo nunca fica negativo.
+• Cada item montado está em um único lugar por vez.
+• Desmontar não apaga a unidade, apenas muda o status.
+Decisões em aberto
+As três primeiras definem a estrutura do banco.
+[ ] Uma unidade fabricada pode ficar sem ID depois da desvinculação (R4 x R11)?
+[ ] A unidade terá uma chave interna separada do ID?
+[ ] O ID de um componente consumido continua vinculado, como “instalado em X”, ou é liberado?
+[ ] O ID é único no sistema todo ou só dentro do grupo ou produto?
+[ ] Onde se define a composição de cada produto? Ela é fixa ou livre?
+[ ] Um item montado pode virar componente de outro?
+[ ] Componentes podem ser trocados depois da fabricação?
+[ ] Alguma peça precisa de lote ou número de série próprio?
+[ ] A montagem é instantânea ou tem etapas com reserva de peças?
+[ ] Quais status uma unidade e um ID podem ter?
+[ ] “Alterar itens” inclui trocar peças, mudar dados ou ambos?
+[ ] Os estoques são só lugares físicos, ou pessoas e clientes também guardam itens?
