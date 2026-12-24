@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Irriga</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+
+<body>
+
+    <aside id="sidebar" class="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="brand">
+                <svg class="brand-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16Z"/>
+                    <path d="M4 20c3-5 7-8 12-11"/>
+                </svg>
+
+                <span class="brand-name">Inventário</span>
+            </div>
+
+            <button
+                id="toggleSidebar"
+                class="toggle-button"
+                type="button"
+                aria-label="Recolher menu">
+                ☰
+            </button>
+
+        </div>
+
+        <nav id="navigation">
+
+            <button type="button" data-page="statistics" class="active">
+                <span class="nav-icon">▦</span>
+                <span class="nav-label">Estatísticas</span>
+            </button>
+
+            <button type="button" data-page="inventory">
+                <span class="nav-icon">▣</span>
+                <span class="nav-label">Estoque</span>
+            </button>
+
+            <button type="button" data-page="manufacturing">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label">Fabricação</span>
+            </button>
+
+            <button type="button" data-page="ownership">
+                <span class="nav-icon">♙</span>
+                <span class="nav-label">Controle de Posse</span>
+            </button>
+
+            <button type="button" data-page="inspection">
+                <span class="nav-icon">✓</span>
+                <span class="nav-label">Triagem</span>
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <main id="content">
+
+        <header class="content-header">
+            <h1 id="page-title">Estatísticas</h1>
+        </header>
+
+        <section id="page-content">
+            <p>Visão geral do inventário.</p>
+        </section>
+
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>
