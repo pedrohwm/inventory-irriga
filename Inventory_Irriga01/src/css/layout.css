@@ -1,83 +1,92 @@
 
-body {
+.app-container {
     display: flex;
+    width: 100%;
+    min-height: 100vh;
 }
 
-/* BARRA LATERAL */
+/* Barra lateral fixa e reduzida */
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    min-height: 100vh;
 
-#sidebar {
-    flex: 0 0 var(--sidebar-expanded);
-    width: var(--sidebar-expanded);
-    min-width: var(--sidebar-expanded);
-    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-    padding: 18px 10px;
+    background: var(--blue);
+    z-index: 10;
+}
+
+.sidebar-brand {
+    width: 100%;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-navigation {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+}
+
+/* Submenu */
+.submenu {
+    display: none;
+    flex-direction: column;
+
+    width: var(--submenu-width);
+    min-width: var(--submenu-width);
+    min-height: 100vh;
+
+    padding: 22px 14px;
 
     background: var(--white);
     border-right: 1px solid var(--border);
-
-    overflow: hidden;
-
-    transition:
-        width 0.25s ease,
-        min-width 0.25s ease,
-        flex-basis 0.25s ease,
-        background 0.25s ease;
 }
 
-#sidebar.collapsed {
-    flex: 0 0 var(--sidebar-collapsed);
-    width: var(--sidebar-collapsed);
-    min-width: var(--sidebar-collapsed);
-
-    background: var(--blue);
-    border-right: none;
-}
-
-/* CABEÇALHO DA BARRA */
-
-.sidebar-header {
+.submenu.open {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    height: 38px;
-    margin-bottom: 30px;
-    padding: 0 7px;
 }
 
-/* NAVEGAÇÃO */
-
-#navigation {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-/* CONTEÚDO */
-
-#content {
+/* Conteúdo principal */
+.main-content {
     flex: 1;
     min-width: 0;
-    padding: 28px;
+    min-height: 100vh;
 }
 
 .content-header {
-    margin-bottom: 24px;
+    height: 70px;
+    padding: 0 28px;
+
+    display: flex;
+    align-items: center;
+
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
 }
 
-.content-header h1 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 600;
-}
-
-#page-content {
-    width: 100%;
+.page-content {
+    padding: 28px;
 }
 
 @media (max-width: 600px) {
-    #content {
-        padding: 18px;
+    .submenu {
+        width: 200px;
+        min-width: 200px;
+    }
+
+    .content-header,
+    .page-content {
+        padding-left: 16px;
+        padding-right: 16px;
     }
 }

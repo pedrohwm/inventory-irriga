@@ -2,13 +2,12 @@
 import { initializeNavigation } from "./navigation.js";
 
 import { renderStatistics } from "./modules/statistics.js";
-import { renderInventory } from "./modules/inventory.js";
+import { renderInventory, renderWarehouses } from "./modules/inventory.js";
 import { renderManufacturing } from "./modules/manufacturing.js";
 import { renderOwnership } from "./modules/ownership.js";
 import { renderInspection } from "./modules/inspection.js";
 
 const pages = {
-
     statistics: {
         title: "Estatísticas",
         render: renderStatistics
@@ -33,36 +32,101 @@ const pages = {
         title: "Triagem",
         render: renderInspection
     }
-
 };
 
-function renderPage(pageName) {
+const inventoryPages = {
+    warehouses: {
+        title: "Armazéns",
+        render: renderWarehouses
+    },
 
-    const page = pages[pageName];
+    items: {
+        title: "Itens",
+        render: renderInventory
+    },
+
+    movements: {
+        title: "Movimentação",
+        render: () => `
+            <div class="module-placeholder">
+                <h2>Movimentação</h2>
+                <p>Registro de entradas, saídas e transferências.</p>
+            </div>
+        `
+    },
+
+    "search-item": {
+        title: "Buscar por item",
+        render: () => `
+            <div class="module-placeholder">
+                <h2>Buscar por item</h2>
+                <p>Pesquisa rápida de itens do estoque.</p>
+            </div>
+        `
+    }
+};
+
+
+function renderPage(pageName, menuName = null) {
+    let page;
+
+    if (menuName === "inventory" && inventoryPages[pageName]) {
+        page = inventoryPages[pageName];
+    } else {
+        page = pages[pageName];
+    }
 
     if (!page) {
         console.error("Módulo não encontrado:", pageName);
         return;
     }
 
-    document.getElementById("page-title").textContent =
-        page.title;
+    const pageTitle = document.getElementById("page-title");
+    const pageContent = document.getElementById("page-content");
 
-    document.getElementById("page-content").innerHTML =
-        page.render();
+    pageTitle.textContent = page.title;
+    pageContent.innerHTML = page.render();
 
+    const header = pageTitle.parentElement;
+
+    // Remove informações adicionais da página anterior
+    header.querySelector(".warehouse-header-actions")?.remove();
+    header.classList.remove("warehouse-top-header");
+
+    // Adiciona descrição e botão no cabeçalho superior
+    if (menuName === "inventory" && pageName === "warehouses") {
+        header.classList.add("warehouse-top-header");
+
+        const actions = document.createElement("div");
+        actions.className = "warehouse-header-actions";
+
+        actions.innerHTML = `
+            <p>Organize as empresas e seus locais de armazenamento.</p>
+            <button class="warehouse-primary-button"
+                data-action="open-create">
+                + Criar armazém
+            </button>
+        `;
+
+        header.appendChild(actions);
+    }
 }
+
 
 function initializeApplication() {
 
     initializeNavigation();
 
-    window.addEventListener("pagechange", event => {
-        renderPage(event.detail.page);
+    document.addEventListener("pagechange", event => {
+
+        const { page, menu } = event.detail;
+
+        renderPage(page, menu);
+
     });
 
+    // Página inicial
     renderPage("statistics");
-
 }
 
 initializeApplication();

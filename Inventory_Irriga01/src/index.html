@@ -1,93 +1,93 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Inventory Irriga</title>
+    <title>Inventário Irriga</title>
 
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/layout.css">
     <link rel="stylesheet" href="./css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script type="module" src="./js/main.js"></script>
 </head>
 
 <body>
+    <div class="app-container">
 
-    <aside id="sidebar" class="sidebar">
-
-        <div class="sidebar-header">
-
-            <div class="brand">
-                <svg class="brand-icon"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round">
-                    <path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16Z"/>
-                    <path d="M4 20c3-5 7-8 12-11"/>
-                </svg>
-
-                <span class="brand-name">Inventário</span>
+        <aside class="sidebar">
+            <div class="sidebar-brand" title="Inventário Irriga">
+                <img src="https://th.bing.com/th/id/R.44cc06b070d426365b7f53d8136c0eb2?rik=ROQ7JWCQx%2bgKmg&pid=ImgRaw&r=0"
+                    alt="Inventário Irriga" class="brand-icon">
             </div>
 
-            <button
-                id="toggleSidebar"
-                class="toggle-button"
-                type="button"
-                aria-label="Recolher menu">
-                ☰
-            </button>
+            <nav class="sidebar-navigation" id="navigation">
 
-        </div>
+                <button class="nav-icon" data-menu="statistics" title="Estatísticas" aria-label="Estatísticas">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19V5M4 19H21M8 16V11M13 16V7M18 16V4" />
+                    </svg>
+                </button>
 
-        <nav id="navigation">
+                <button class="nav-icon" data-menu="inventory" title="Estoque" aria-label="Estoque"
+                    aria-expanded="false">
 
-            <button type="button" data-page="statistics" class="active">
-                <span class="nav-icon">▦</span>
-                <span class="nav-label">Estatísticas</span>
-            </button>
+                    <img src="https://cdn-icons-png.flaticon.com/512/3756/3756339.png" alt="" class="inventory-icon">
 
-            <button type="button" data-page="inventory">
-                <span class="nav-icon">▣</span>
-                <span class="nav-label">Estoque</span>
-            </button>
+                </button>
 
-            <button type="button" data-page="manufacturing">
-                <span class="nav-icon">⚙</span>
-                <span class="nav-label">Fabricação</span>
-            </button>
+                <button class="nav-icon" data-menu="manufacturing" title="Fabricação" aria-label="Fabricação">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 21V9L9 13V9L15 13V5H21V21H3Z" />
+                    </svg>
+                </button>
 
-            <button type="button" data-page="ownership">
-                <span class="nav-icon">♙</span>
-                <span class="nav-label">Controle de Posse</span>
-            </button>
+                <button class="nav-icon" data-menu="ownership" title="Controle de posse" aria-label="Controle de posse">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="4" />
+                        <path d="M2 21C2 16 5 14 9 14C13 14 16 16 16 21" />
+                        <path d="M17 8H22" />
+                    </svg>
+                </button>
 
-            <button type="button" data-page="inspection">
-                <span class="nav-icon">✓</span>
-                <span class="nav-label">Triagem</span>
-            </button>
+                <button class="nav-icon" data-menu="inspection" title="Triagem" aria-label="Triagem">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 3H19V21H5Z" />
+                        <path d="M9 8H15M9 12H15M9 16H13" />
+                    </svg>
+                </button>
 
-        </nav>
+            </nav>
+        </aside>
 
-    </aside>
+        <aside class="submenu" id="submenu" aria-hidden="true">
+            <div class="submenu-header">
+                <h2 id="submenu-title"></h2>
 
-    <main id="content">
+                <button type="button" class="submenu-close" id="close-submenu" aria-label="Fechar submenu"
+                    title="Fechar">
+                    ×
+                </button>
+            </div>
 
-        <header class="content-header">
-            <h1 id="page-title">Estatísticas</h1>
-        </header>
+            <nav id="submenu-options"></nav>
+        </aside>
 
-        <section id="page-content">
-            <p>Visão geral do inventário.</p>
-        </section>
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="page-title">Estatísticas</h1>
+            </header>
 
-    </main>
+            <section class="page-content" id="page-content"></section>
+        </main>
 
-    <script type="module" src="./js/main.js"></script>
-
+    </div>
 </body>
+
 </html>
