@@ -1,27 +1,49 @@
-
 :root {
     --blue: #1677FF;
     --green: #16C96B;
     --white: #FFFFFF;
     --text: #263445;
+    --muted: #718096;
     --border: #E8EDF3;
+    --background: #F5F7FA;
+    --hover: #EAF3FF;
 
-    --sidebar-expanded: 210px;
-    --sidebar-collapsed: 64px;
+    --sidebar-width: 64px;
+    --submenu-width: 230px;
 }
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+html,
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
     color: var(--text);
-    background: var(--white);
+    background: var(--background);
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 600;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: 'Inter', sans-serif;
 }
 
 button {
-    font-family: inherit;
+    font: inherit;
 }
