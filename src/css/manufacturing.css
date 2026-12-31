@@ -72,3 +72,9 @@
     font-size: 13px;
     line-height: 1.55;
 }
+
+#page-content textarea[data-bom-field="notes"] {
+    display: block;
+    margin-top: 8px;
+    resize: vertical;
+}

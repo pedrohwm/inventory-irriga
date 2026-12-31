@@ -1479,7 +1479,8 @@
 }
 
 .item-form-field input,
-.item-form-field select {
+.item-form-field select,
+#page-content textarea[data-bom-field="notes"] {
     width: 100%;
     min-height: 42px;
     padding: 10px 12px;
@@ -1492,7 +1493,8 @@
 }
 
 .item-form-field input:focus,
-.item-form-field select:focus {
+.item-form-field select:focus,
+#page-content textarea[data-bom-field="notes"]:focus {
     border-color: var(--blue);
 }
 
