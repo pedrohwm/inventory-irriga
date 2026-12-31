@@ -144,6 +144,7 @@ function renderList() {
             + Nova lista de materiais
         </button>
         <input type="search" class="bom-input" data-bom-field="search"
+            aria-label="Buscar por modelo, variável, sensor ou comunicação"
             placeholder="Buscar por modelo, variável, sensor ou comunicação"
             value="${esc(search)}">
         <div id="bom-rows">${renderRows()}</div>`;

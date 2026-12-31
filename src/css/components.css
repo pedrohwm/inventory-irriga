@@ -1703,6 +1703,7 @@
     font-weight: 600;
 }
 
+.page-content > input[data-bom-field="search"],
 .item-search-field input,
 .item-search-field select {
     width: 100%;
@@ -1795,6 +1796,7 @@
     font-size: 13px;
 }
 
+.page-content > input[data-bom-field="search"]:focus,
 .item-search-field input:focus,
 .item-search-field select:focus {
     border-color: var(--blue);
