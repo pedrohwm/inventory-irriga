@@ -73,8 +73,12 @@
     line-height: 1.55;
 }
 
+#page-content select[data-bom-field="product"],
 #page-content textarea[data-bom-field="notes"] {
     display: block;
     margin-top: 8px;
+}
+
+#page-content textarea[data-bom-field="notes"] {
     resize: vertical;
 }
