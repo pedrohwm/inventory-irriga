@@ -38,7 +38,26 @@ const menus = {
 
     manufacturing: {
         title: "Fabricação",
-        options: []
+        options: [
+            {
+                id: "bom",
+                label: "Lista de materiais",
+                icon: "package",
+                description: "Materiais usados em cada variável."
+            },
+            {
+                id: "production-orders",
+                label: "Ordem de produção",
+                icon: "warehouse",
+                description: "Planejamento das montagens."
+            },
+            {
+                id: "stock-entries",
+                label: "Lançamento no estoque",
+                icon: "movement",
+                description: "Entrada dos itens fabricados."
+            }
+        ]
     },
 
     ownership: {

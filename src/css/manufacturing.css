@@ -1,0 +1,54 @@
+/* =========================================================
+   FABRICAÇÃO — LISTA DE MATERIAIS
+   Estilos isolados pelo prefixo .bom para não interferir
+   nos módulos de Estoque, Triagem e demais telas.
+   ========================================================= */
+
+#page-content:has(.bom-card) {
+    min-width: 0;
+}
+
+#page-content .bom-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin: 18px 0;
+    padding: 20px 22px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(38, 52, 69, 0.035);
+}
+
+#page-content .bom-card h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 650;
+}
+
+#page-content .bom-card h3 small,
+#page-content .bom-card h4 small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+#page-content .bom-card h4 {
+    margin: 4px 0 -5px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#page-content .bom-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
