@@ -4,6 +4,26 @@
    nos módulos de Estoque, Triagem e demais telas.
    ========================================================= */
 
+.content-header:has(> [data-bom="new"]) {
+    height: auto;
+    min-height: 70px;
+    padding-block: 12px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.content-header > [data-bom="new"] {
+    margin-inline-start: auto;
+    max-width: 100%;
+    min-height: 44px;
+    white-space: normal;
+}
+
+.content-header > [data-bom="new"]:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
 #page-content:has(.bom-card) {
     min-width: 0;
 }

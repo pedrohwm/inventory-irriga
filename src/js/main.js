@@ -11,7 +11,7 @@ import {
 } from "./modules/inventory/inventoryItem.js";
 
 import { renderManufacturing } from "./modules/manufacturing.js";
-import { renderBom } from "./modules/manufacturing/bom.js";
+import { renderBom, syncBomHeaderAction } from "./modules/manufacturing/bom.js";
 import { renderOwnership } from "./modules/ownership.js";
 import { renderInspection } from "./modules/inspection.js";
 
@@ -144,6 +144,7 @@ function renderPage(pageName, menuName = null) {
 
     header.querySelector(".warehouse-header-actions")?.remove();
     header.classList.remove("warehouse-top-header");
+    syncBomHeaderAction(header, pageContent);
 
     if (menuName === "inventory" && pageName === "warehouses") {
         header.classList.add("warehouse-top-header");

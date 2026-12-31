@@ -299,10 +299,19 @@ function openDraft(id, picking = false, lines = []) {
     };
 }
 
+export function syncBomHeaderAction(header, content) {
+    header?.querySelector(':scope > [data-bom="new"]')?.remove();
+
+    const button = content.querySelector(':scope > [data-bom="new"]');
+    if (button) header?.append(button);
+}
+
 function refresh() {
     const content = document.getElementById("page-content");
+    if (!content) return;
 
-    if (content) content.innerHTML = view === "list" ? renderList() : renderEditor();
+    content.innerHTML = view === "list" ? renderList() : renderEditor();
+    syncBomHeaderAction(document.getElementById("page-title")?.parentElement, content);
 }
 
 export function renderBom() {
@@ -341,6 +350,12 @@ document.addEventListener("click", event => {
     }
 
     refresh();
+
+    if (action === "new") {
+        document.querySelector('#page-content [data-bom-field="product"]')?.focus();
+    } else if (action === "back") {
+        document.querySelector('.content-header > [data-bom="new"]')?.focus();
+    }
 });
 
 // Digitação: atualiza o rascunho sem redesenhar, para não perder o foco.
