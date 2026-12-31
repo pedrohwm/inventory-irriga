@@ -11,6 +11,7 @@ import {
 } from "./modules/inventory/inventoryItem.js";
 
 import { renderManufacturing } from "./modules/manufacturing.js";
+import { renderBom } from "./modules/manufacturing/bom.js";
 import { renderOwnership } from "./modules/ownership.js";
 import { renderInspection } from "./modules/inspection.js";
 
@@ -80,6 +81,36 @@ const inventoryPages = {
 };
 
 
+/* SUBPÁGINAS DA FABRICAÇÃO */
+
+const manufacturingPages = {
+    bom: {
+        title: "Lista de materiais",
+        render: renderBom
+    },
+
+    "production-orders": {
+        title: "Ordem de produção",
+        render: () => `
+            <div class="module-placeholder">
+                <h2>Ordem de produção</h2>
+                <p>Em desenvolvimento.</p>
+            </div>
+        `
+    },
+
+    "stock-entries": {
+        title: "Lançamento no estoque",
+        render: () => `
+            <div class="module-placeholder">
+                <h2>Lançamento no estoque</h2>
+                <p>Em desenvolvimento.</p>
+            </div>
+        `
+    }
+};
+
+
 /* 3. RENDERIZAÇÃO DAS PÁGINAS */
 
 function renderPage(pageName, menuName = null) {
@@ -87,6 +118,8 @@ function renderPage(pageName, menuName = null) {
 
     if (menuName === "inventory" && inventoryPages[pageName]) {
         page = inventoryPages[pageName];
+    } else if (menuName === "manufacturing" && manufacturingPages[pageName]) {
+        page = manufacturingPages[pageName];
     } else {
         page = pages[pageName];
     }
