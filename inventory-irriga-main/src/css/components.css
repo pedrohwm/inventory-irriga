@@ -1,0 +1,184 @@
+/* Ícone da folha */
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+
+    /* Verde vivo */
+    filter: brightness(0) saturate(100%)
+        invert(62%) sepia(87%) saturate(500%)
+        hue-rotate(91deg) brightness(105%) contrast(105%);
+}
+
+/* Ícones da barra lateral */
+.nav-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--white);
+
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-icon svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-icon:hover,
+.nav-icon.active {
+    background: var(--white);
+    color: var(--blue);
+}
+
+/* Cabeçalho do submenu */
+.submenu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8px 18px;
+    margin-bottom: 14px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.submenu-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.submenu-close {
+    width: 28px;
+    height: 28px;
+
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.submenu-close:hover {
+    background: var(--hover);
+    color: var(--blue);
+}
+
+/* Opções do submenu */
+#submenu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.submenu-item {
+    width: 100%;
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 10px;
+
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.submenu-item svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.submenu-item:hover,
+.submenu-item.active {
+    background: var(--hover);
+    color: var(--blue);
+}
+
+.submenu-message {
+    padding: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Conteúdo */
+.content-header h1 {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.page-content h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.page-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.module-placeholder {
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+
+/* Ícone do Estoque */
+.inventory-icon {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    display: block;
+
+    /* Branco no estado normal */
+    filter: brightness(0) invert(1);
+
+    transition: filter 0.2s ease;
+}
+
+/* Azul ao passar o mouse ou selecionar */
+.nav-icon:hover .inventory-icon,
+.nav-icon.active .inventory-icon {
+    filter: brightness(0) saturate(100%)
+        invert(36%) sepia(98%) saturate(3000%)
+        hue-rotate(209deg) brightness(101%) contrast(105%);
+}
