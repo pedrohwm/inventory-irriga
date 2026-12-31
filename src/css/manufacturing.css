@@ -82,3 +82,19 @@
 #page-content textarea[data-bom-field="notes"] {
     resize: vertical;
 }
+
+#page-content .bom-table select[data-bom-field="item"],
+#page-content .bom-table input[data-bom-field="quantity"] {
+    min-inline-size: 0;
+    min-height: 44px;
+}
+
+#page-content .bom-table input[data-bom-field="quantity"] {
+    max-inline-size: 7rem;
+}
+
+#page-content .bom-table select[data-bom-field="item"]:focus-visible,
+#page-content .bom-table input[data-bom-field="quantity"]:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+}

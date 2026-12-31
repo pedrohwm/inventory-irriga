@@ -1480,6 +1480,8 @@
 
 .item-form-field input,
 .item-form-field select,
+#page-content .bom-table select[data-bom-field="item"],
+#page-content .bom-table input[data-bom-field="quantity"],
 #page-content select[data-bom-field="product"],
 #page-content textarea[data-bom-field="notes"] {
     width: 100%;
@@ -1495,6 +1497,8 @@
 
 .item-form-field input:focus,
 .item-form-field select:focus,
+#page-content .bom-table select[data-bom-field="item"]:focus,
+#page-content .bom-table input[data-bom-field="quantity"]:focus,
 #page-content select[data-bom-field="product"]:focus,
 #page-content textarea[data-bom-field="notes"]:focus {
     border-color: var(--blue);

@@ -213,7 +213,8 @@ function renderEditor() {
                     return `
                         <tr>
                             <td>
-                                <select class="bom-input" data-bom-field="item" data-index="${index}">
+                                <select class="bom-input" data-bom-field="item" data-index="${index}"
+                                    aria-label="Material da linha ${index + 1}">
                                     <option value="">Selecione o material</option>
                                     ${item?.missing ? `<option value="${esc(line.itemId)}" selected>${esc(item.name)}</option>` : ""}
                                     ${optionGroup("Itens primários", options.primaryItems, line.itemId)}
@@ -222,6 +223,7 @@ function renderEditor() {
                             </td>
                             <td>
                                 <input type="number" class="bom-input bom-quantity" min="0"
+                                    aria-label="Quantidade da linha ${index + 1}"
                                     step="${item?.integer ? 1 : "any"}"
                                     data-bom-field="quantity" data-index="${index}"
                                     value="${line.quantity > 0 ? line.quantity : ""}">
