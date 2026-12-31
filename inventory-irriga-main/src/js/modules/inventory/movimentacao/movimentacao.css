@@ -1,0 +1,275 @@
+.transfer-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.transfer-description {
+    margin: 0 0 22px;
+    color: #718096;
+    font-size: 13px;
+}
+
+.transfer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.transfer-toolbar h2 {
+    margin: 0;
+    color: #263445;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.transfer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid #1677FF;
+    border-radius: 6px;
+    background: #1677FF;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.transfer-button:hover {
+    background: #0868E8;
+}
+
+.transfer-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF3;
+    border-radius: 8px;
+}
+
+.transfer-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.transfer-table th {
+    padding: 14px 16px;
+    background: #F8FAFC;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #E8EDF3;
+}
+
+.transfer-table td {
+    padding: 15px 16px;
+    color: #263445;
+    font-size: 13px;
+    border-bottom: 1px solid #E8EDF3;
+    vertical-align: middle;
+}
+
+.transfer-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.transfer-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.transfer-col-type { width: 17%; }
+.transfer-col-product { width: 31%; }
+.transfer-col-location { width: 23%; }
+.transfer-col-date { width: 15%; }
+.transfer-col-quantity { width: 14%; }
+
+.transfer-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.transfer-product-name {
+    color: #263445;
+    font-weight: 600;
+}
+
+.transfer-product-id {
+    color: #718096;
+    font-size: 12px;
+}
+
+.transfer-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.transfer-location-arrow {
+    color: #1677FF;
+}
+
+.transfer-quantity {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.transfer-empty {
+    padding: 42px 20px !important;
+    text-align: center;
+    color: #718096 !important;
+}
+
+@media (max-width: 700px) {
+    .transfer-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Pop-up de nova movimentação */
+.transfer-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 35, 55, .45);
+}
+
+.transfer-modal-backdrop[hidden] {
+    display: none;
+}
+
+.transfer-modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .15);
+}
+
+.transfer-modal-header,
+.transfer-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #E8EDF3;
+}
+
+.transfer-modal-header h2 {
+    margin: 0;
+    color: #263445;
+    font-size: 18px;
+}
+
+.transfer-modal-header p {
+    margin: 5px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.transfer-modal-close {
+    border: none;
+    background: transparent;
+    color: #718096;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.transfer-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+}
+
+.transfer-modal-body label {
+    color: #263445;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.transfer-modal-body select {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #DCE3EC;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #263445;
+    font-size: 13px;
+}
+
+.transfer-modal-placeholder {
+    color: #718096;
+    font-size: 13px;
+}
+
+.transfer-modal-footer {
+    justify-content: flex-end;
+    border-top: 1px solid #E8EDF3;
+    border-bottom: none;
+}
+
+.transfer-cancel-button {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid #DCE3EC;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #263445;
+    cursor: pointer;
+}
+
+/* Campos do formulário */
+.transfer-modal-body input[hidden] {
+    display: none;
+}
+
+[data-transfer-fields] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.transfer-modal-body input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #DCE3EC;
+    border-radius: 6px;
+    color: #263445;
+    font-size: 13px;
+}
+
+.transfer-modal-footer {
+    gap: 10px;
+}
+
+.transfer-balance,
+.transfer-error {
+    margin: 0;
+    font-size: 13px;
+    color: #718096;
+}
+
+.transfer-error {
+    color: #C53030;
+}
